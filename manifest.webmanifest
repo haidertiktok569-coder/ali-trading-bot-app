@@ -1,0 +1,17 @@
+{
+  "name": "ALI TRADING BOT",
+  "short_name": "ALI BOT",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "description": "Multi-market analysis and paper-trading dashboard prototype",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

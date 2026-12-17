@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f"><meta name="description" content="ALI TRADING BOT - market analysis and paper trading dashboard">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg">
+<title>ALI TRADING BOT</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101e30;--panel2:#14263b;--line:#233950;--muted:#9cb0c7;--text:#eff6ff;--cyan:#4dd7e8;--green:#4dd59a;--red:#ff727f;--gold:#f6c86a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#10243a 0,#07111f 55%);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);padding-bottom:84px}
+header{padding:22px 17px 14px;position:sticky;top:0;background:#07111fee;backdrop-filter:blur(14px);z-index:3;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#1a6a82,#14253e);display:grid;place-items:center;font-size:22px;border:1px solid #3b7188}
+h1{font-size:18px;letter-spacing:1.2px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:3px}.status{margin-left:auto;font-size:11px;color:var(--gold);border:1px solid #725b2d;padding:6px 9px;border-radius:20px}
+main{max-width:900px;margin:auto;padding:15px}.notice{background:#2b2415;border:1px solid #66512a;color:#ffe2a2;padding:12px;border-radius:13px;font-size:12px;line-height:1.5;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.wide{grid-column:1/-1}.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}.value{font-size:20px;font-weight:700;margin-top:7px}.small{font-size:12px;color:var(--muted);line-height:1.5}.positive{color:var(--green)}.negative{color:var(--red)}.gold{color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#1a3447;color:var(--cyan);white-space:nowrap}.tabs{display:flex;gap:7px;overflow:auto;margin:15px 0}.tab,button{border:1px solid var(--line);background:#102238;color:var(--text);padding:10px 13px;border-radius:11px;font-weight:600}.tab.active{background:#16465a;border-color:#31849a;color:#d8fbff}button.primary{background:#12637a;border-color:#258da5}button:active{transform:scale(.98)}
+.section{display:none}.section.active{display:block}.meter{height:8px;background:#25384d;border-radius:8px;overflow:hidden;margin:10px 0}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#42c8dc,#4dd59a);border-radius:8px}
+input,select{background:#091727;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:10px;width:100%;margin:5px 0 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.list{display:grid;gap:8px}.item{padding:10px;border-radius:11px;background:#0a1929;border:1px solid #1c334b}.item strong{font-size:13px}.item p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
+nav{position:fixed;bottom:0;left:0;right:0;background:#07111ff2;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:5px}nav button{font-size:10px;padding:9px 10px;flex:1;max-width:130px}
+footer{color:#71869e;text-align:center;font-size:10px;padding:20px 10px}
+@media(min-width:650px){main{padding:22px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><h1>ALI TRADING BOT</h1><div class="sub">MULTI-MARKET ANALYSIS • PAPER TRADING</div></div><div class="status">DEMO MODE</div></div></header>
+<main>
+<div class="notice"><b>Prototype / Demo only.</b> Values and signals shown here are illustrative, not live market data or trading recommendations. No broker is connected and no real order can be placed. Stops cannot guarantee a maximum loss. Never treat an AI confidence score as a win probability.</div>
+<div class="grid">
+<div class="card"><div class="label">Virtual balance</div><div class="value" id="balance">$10,000.00</div><div class="small">Practice account • local demo</div></div>
+<div class="card"><div class="label">Demo P/L</div><div class="value positive" id="pnl">$0.00</div><div class="small">Since this session</div></div>
+<div class="card"><div class="label">Trades</div><div class="value" id="trades">0</div><div class="small">Simulated only</div></div>
+<div class="card"><div class="label">Risk mode</div><div class="value gold">Conservative</div><div class="small">No live execution</div></div>
+</div>
+<div class="tabs">
+<button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="signals">Signals</button><button class="tab" data-tab="news">News</button><button class="tab" data-tab="paper">Paper trades</button><button class="tab" data-tab="settings">Settings</button>
+</div>
+<section class="section active" id="overview">
+<div class="grid">
+<div class="card"><div class="row"><span class="label">Gold • XAU/USD</span><span class="pill">WATCH</span></div><div class="value">—</div><div class="small">Live feed not connected</div></div>
+<div class="card"><div class="row"><span class="label">Bitcoin • BTC/USD</span><span class="pill">WATCH</span></div><div class="value">—</div><div class="small">Live feed not connected</div></div>
+<div class="card wide"><div class="label">Analysis pipeline</div><div class="list" style="margin-top:10px">
+<div class="item"><strong>1. Market data validation</strong><p>Timestamp, source, spread and missing-data checks.</p></div>
+<div class="item"><strong>2. Technical confirmation</strong><p>Trend, volatility, momentum and volume confirmation.</p></div>
+<div class="item"><strong>3. News & event risk</strong><p>Source quality, publication time, duplicate detection and economic-calendar risk.</p></div>
+<div class="item"><strong>4. Risk gate</strong><p>Position sizing, daily drawdown limit and stop-distance checks. Reject if any critical check fails.</p></div>
+</div></div>
+<div class="card wide"><div class="label">Signal discipline</div><div class="value" style="font-size:16px">WAIT until validated data is connected</div><div class="small">The safest action with no verified live feed is to make no trade.</div></div>
+</div>
+</section>
+<section class="section" id="signals">
+<div class="card"><div class="row"><div><div class="label">Signal monitor</div><div class="value" style="font-size:17px">No live signals</div></div><span class="pill">NOT CONNECTED</span></div><p class="small">This app shell does not invent BUY/SELL calls. A production signal requires live price feeds, a documented strategy, independent validation and out-of-sample testing.</p><div class="meter"><span style="width:0%"></span></div><div class="small">Data confidence: unavailable</div></div>
+<div class="card" style="margin-top:11px"><div class="label">Required confirmations</div><div class="list" style="margin-top:10px"><div class="item"><strong>Price / candles</strong><p>Exchange feed and completed candles.</p></div><div class="item"><strong>Trend / momentum</strong><p>Independent indicators; avoid counting correlated indicators as separate votes.</p></div><div class="item"><strong>News / calendar</strong><p>Verified sources and high-impact event filter.</p></div><div class="item"><strong>Risk / execution</strong><p>Spread, slippage, liquidity and stop-gap stress tests.</p></div></div></div>
+</section>
+<section class="section" id="news">
+<div class="card"><div class="label">News intelligence</div><div class="value" style="font-size:17px">News feed not connected</div><p class="small">A proper version should label source, timestamp, affected asset, event category and whether multiple outlets are repeating the same original report. Headlines alone must not trigger trades.</p></div>
+</section>
+<section class="section" id="paper">
+<div class="card"><div class="label">Create a practice trade</div><label class="small" for="asset">Asset</label><select id="asset"><option>GOLD (XAU/USD)</option><option>BITCOIN (BTC/USD)</option><option>FOREX (EUR/USD)</option><option>US STOCK (SPY)</option></select><label class="small" for="side">Direction</label><select id="side"><option>BUY</option><option>SELL</option></select><label class="small" for="entry">Illustrative entry price</label><input id="entry" type="number" min="0" step="any" placeholder="Enter demo price"><label class="small" for="stop">Stop price</label><input id="stop" type="number" min="0" step="any" placeholder="Enter demo stop"><label class="small" for="qty">Units (demo)</label><input id="qty" type="number" min="0" step="any" placeholder="Enter quantity"><div class="actions"><button class="primary" id="addTrade">Save paper trade</button><button id="clearTrades">Reset demo</button></div><p class="small" id="tradeMsg">Practice ledger only. No exchange or broker order is sent.</p></div>
+<div class="card" style="margin-top:11px"><div class="label">Paper trade ledger</div><div style="overflow:auto"><table><thead><tr><th>Asset</th><th>Side</th><th>Entry</th><th>Stop</th><th>Units</th></tr></thead><tbody id="ledger"><tr><td colspan="5" class="small">No practice trades yet</td></tr></tbody></table></div></div>
+</section>
+<section class="section" id="settings">
+<div class="card"><div class="label">Safety controls (prototype)</div><p class="small">These settings are explanatory only and are not connected to an execution engine.</p><label class="small" for="risk">Illustrative risk budget per practice trade (%)</label><input id="risk" type="number" min="0.1" max="1" step="0.1" value="0.5"><label class="small" for="daily">Illustrative daily stop limit (%)</label><input id="daily" type="number" min="0.5" max="2" step="0.1" value="1"><p class="small">A stop order may fill worse than its trigger price during gaps, low liquidity or fast markets. A daily limit cannot eliminate losses.</p></div>
+<div class="card" style="margin-top:11px"><div class="label">Build status</div><div class="small">UI prototype: ready<br>Live market data: not connected<br>News providers: not connected<br>Backtesting engine: not integrated<br>Broker: intentionally disconnected<br>Android APK: not built</div></div>
+</section>
+<footer>ALI TRADING BOT • Prototype build • Not financial advice • No real-money execution</footer>
+</main>
+<nav><button data-tab="overview">⌂ Home</button><button data-tab="signals">⌁ Signals</button><button data-tab="news">▤ News</button><button data-tab="paper">◈ Demo</button><button data-tab="settings">⚙ Setup</button></nav>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')];
+function showTab(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+let trades=[];
+const ledger=document.getElementById('ledger');
+function render(){document.getElementById('trades').textContent=trades.length;ledger.innerHTML=trades.length?trades.map(t=>`<tr><td>${t.asset}</td><td>${t.side}</td><td>${t.entry}</td><td>${t.stop}</td><td>${t.qty}</td></tr>`).join(''):'<tr><td colspan="5" class="small">No practice trades yet</td></tr>';}
+document.getElementById('addTrade').addEventListener('click',()=>{const entry=Number(document.getElementById('entry').value),stop=Number(document.getElementById('stop').value),qty=Number(document.getElementById('qty').value),side=document.getElementById('side').value;if(!(entry>0&&stop>0&&qty>0)|| (side==='BUY'?stop>=entry:stop<=entry)){document.getElementById('tradeMsg').textContent='Check values: BUY stop must be below entry; SELL stop must be above entry.';return;}trades.push({asset:document.getElementById('asset').value,side,entry,stop,qty});render();document.getElementById('tradeMsg').textContent='Saved locally as a practice record. No order was sent.';});
+document.getElementById('clearTrades').addEventListener('click',()=>{trades=[];render();document.getElementById('tradeMsg').textContent='Demo ledger reset.';});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
